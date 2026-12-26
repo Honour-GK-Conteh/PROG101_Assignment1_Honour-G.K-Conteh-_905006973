@@ -1,0 +1,59 @@
+CONSTANT BIG_PILE = 10
+
+FUNCTION getBags()
+    DECLARE bags AS Integer
+    INPUT bags
+    WHILE bags < 1
+        OUTPUT "Enter 1 or more"
+        INPUT bags
+    ENDWHILE
+    RETURN bags
+ENDFUNCTION
+
+FUNCTION checkPriority(bags, nearDrain)
+    IF nearDrain = TRUE AND bags >= BIG_PILE THEN
+        RETURN "HIGH"
+    ELSE IF nearDrain = TRUE OR bags >= BIG_PILE THEN
+        RETURN "MEDIUM"
+    ELSE
+        RETURN "LOW"
+    ENDIF
+ENDFUNCTION
+
+MODULE showResult(location, priority)
+    OUTPUT location, " priority: ", priority
+ENDMODULE
+
+MODULE showSummary(totalReports, highCount)
+    OUTPUT "Total reports: ", totalReports
+    OUTPUT "High priority: ", highCount
+ENDMODULE
+
+START
+    DECLARE location, priority, answer, another AS String
+    DECLARE bags, totalReports, highCount AS Integer
+    DECLARE nearDrain AS Boolean
+
+    totalReports = 0
+    highCount = 0
+    another = "yes"
+
+    WHILE another = "yes"
+        INPUT location
+        bags = getBags()
+        INPUT answer        // near a drain? yes or no
+        nearDrain = (answer = "yes")
+
+        priority = checkPriority(bags, nearDrain)
+
+        totalReports = totalReports + 1
+        IF priority = "HIGH" THEN
+            highCount = highCount + 1
+        ENDIF
+
+        CALL showResult(location, priority)
+        INPUT another       // another report? yes or no
+    ENDWHILE
+
+    CALL showSummary(totalReports, highCount)
+STOP
